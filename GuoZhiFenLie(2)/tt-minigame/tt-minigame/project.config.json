@@ -1,0 +1,11 @@
+{
+  "appid": "tt52a52418ccdf111a02",
+  "projectname": "咖啡分类",
+
+   "packOptions": {
+    "ignore": [
+      { "type": "folder", "value": "native" },
+      { "type": "folder", "value": "__MACOSX" }
+    ]
+  }
+}

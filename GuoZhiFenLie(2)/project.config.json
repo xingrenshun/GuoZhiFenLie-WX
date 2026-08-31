@@ -1,0 +1,23 @@
+{
+    "appid": "tt77e6015be8fce1bc07",
+    "projectname": "咖啡分类",
+    "unity": {
+        "build": {
+            "webgl": "E:\\Unity\\coffee-classification-master\\tt-minigame\\webgl_package-20260115_115422.zip",
+            "native": {
+                "il2cpp": "",
+                "apk": "",
+                "fullApk": ""
+            },
+            "instantGame": ""
+        },
+        "publishType": "2",
+        "starkSdkVersion": "Without StarkSDK",
+        "unityToolsVersion": "",
+        "unityEngineVersion": "2022.3.48f1c1",
+        "arch": ""
+    },
+    "setting": {
+        "urlCheck": false
+    }
+}

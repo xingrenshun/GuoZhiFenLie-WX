@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 380c22c7b27da496cb0de9e15d4f775e, type: 3}
+  m_Name: TrayConfig
+  m_EditorClassIdentifier: 
+  trayConfigs:
+  - color: 0
+    traySprite: {fileID: 21300000, guid: 13f60a86a80cdee4eaa9dc1457edc5ed, type: 3}
+    placeSprite: {fileID: 21300000, guid: fdddffbd8882b334c9cc64fa1e022e58, type: 3}
+    cupSprite: {fileID: 21300000, guid: 2a4d2e4408ff5b447898092181cf6da8, type: 3}
+  - color: 1
+    traySprite: {fileID: 21300000, guid: 55214b77d7ecaac4ab2914ea922d7b55, type: 3}
+    placeSprite: {fileID: 21300000, guid: 305757755dd9c1244bc08db8f334757d, type: 3}
+    cupSprite: {fileID: 21300000, guid: 7bf724edbf1c551418d2de81d22f4014, type: 3}
+  - color: 2
+    traySprite: {fileID: 21300000, guid: b9e8b0236ce12c941bd1bed074deca0a, type: 3}
+    placeSprite: {fileID: 21300000, guid: 500b6ae400cb3854f837c61e550942fe, type: 3}
+    cupSprite: {fileID: 21300000, guid: d2c3c3edf12eb2b4cbcb2f87f45aa0ee, type: 3}
+  - color: 3
+    traySprite: {fileID: 21300000, guid: 75bd89c9698c66744b94642331b470c2, type: 3}
+    placeSprite: {fileID: 21300000, guid: 11c0eaf7ac9c3da4c94d1ef946dd549a, type: 3}
+    cupSprite: {fileID: 21300000, guid: e51247cb8d437d54981bb0a47caf33ba, type: 3}
+  - color: 4
+    traySprite: {fileID: 21300000, guid: 952834e69a3ea324e934780eb4ec2fe3, type: 3}
+    placeSprite: {fileID: 21300000, guid: 42641ab810911714a97ab4cd88271040, type: 3}
+    cupSprite: {fileID: 21300000, guid: 27bf93203116c654bb401ffe74a21db7, type: 3}
+  - color: 5
+    traySprite: {fileID: 21300000, guid: 0de3037d1f19df5459487406c76c996f, type: 3}
+    placeSprite: {fileID: 21300000, guid: 3c18c18eb47b53442862432c0f3f0638, type: 3}
+    cupSprite: {fileID: 21300000, guid: 7b99fbd3e6c313d438eb0354d001af88, type: 3}
+  - color: 6
+    traySprite: {fileID: 21300000, guid: 604a37ffa5705dd4f919a51e732c1821, type: 3}
+    placeSprite: {fileID: 21300000, guid: e7dd94d67694f184890830854ef6c7d9, type: 3}
+    cupSprite: {fileID: 21300000, guid: 2939abd365c19734ba4c27dc9e61be69, type: 3}
+  - color: 7
+    traySprite: {fileID: 21300000, guid: 52292dc82ecfb1742a8818b0cefc7890, type: 3}
+    placeSprite: {fileID: 21300000, guid: 1b60d682c80bff34f91bc9bd5543d117, type: 3}
+    cupSprite: {fileID: 21300000, guid: eaa9d0d46241ed948afac50ecc5450b2, type: 3}
+  - color: 8
+    traySprite: {fileID: 21300000, guid: 1b0c0e79e1a7601469683f81c3cfd6eb, type: 3}
+    placeSprite: {fileID: 21300000, guid: af36405b44217c74cb74daba8e6e5892, type: 3}
+    cupSprite: {fileID: 21300000, guid: d9a5d10ba53cf9a4db2428c8fffc2d1c, type: 3}
