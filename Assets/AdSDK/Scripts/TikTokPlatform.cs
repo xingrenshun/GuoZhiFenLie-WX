@@ -193,6 +193,65 @@ public class TikTokPlatform : IAdPlatform
     #endregion
 
 
+    #region 排行榜
+
+    public override void CheckSession(bool callShow = false, Action callback = null)
+    {
+        TT.CheckSession(() =>
+        {
+            if (callShow)
+            {
+                callback?.Invoke();
+            }
+        }, _ =>
+        {
+            TT.Login((code, anonymousCode, isLogin) =>
+            {
+                if (callShow)
+                {
+                    callback?.Invoke();
+                }
+            }, msg => Debug.Log($"TestLogin: {msg}"), true);
+        });
+    }
+
+    public override void UploadScore(int score, string zoneId = "default")
+    {
+        JsonData data = new JsonData()
+        {
+            ["dataType"] = 0,
+            ["value"] = score.ToString(),
+            ["priority"] = 0,
+            ["zoneId"] = zoneId
+        };
+
+        CheckSession(true, () =>
+        {
+            TT.SetImRankData(data, (success, message) =>
+            {
+                Debug.Log(success ? "上传数据成功" : $"上传数据失败: {message}");
+            });
+        });
+    }
+
+    public override void ShowRankList(string zoneId = "default", int rankType = 1)
+    {
+        JsonData param = new JsonData()
+        {
+            ["rankType"] = "all",
+            ["dataType"] = 0,
+            ["relationType"] = rankType == 1 ? "all" : "friend",
+            ["pageNum"] = 1,
+            ["pageSize"] = 20,
+            ["zoneId"] = zoneId
+        };
+
+        CheckSession(true, () => TT.GetImRankList(param));
+    }
+
+    #endregion
+
+
     #region 埋点
 
     private void Login()

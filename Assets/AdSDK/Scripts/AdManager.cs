@@ -2,33 +2,35 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// ¹ã¸æÆ½Ì¨ÀàĞÍÃ¶¾Ù
+// å¹¿å‘Šå¹³å°ç±»å‹æšä¸¾
 public enum AdPlatformType
 {
-    [InspectorName("¶¶Òô¹ã¸æ")]
+    [InspectorName("æŠ–éŸ³å¹¿å‘Š")]
     TickTok,
-    [InspectorName("TopOn¹ã¸æ")]
+    [InspectorName("TopOnå¹¿å‘Š")]
     TopOn,
-    [InspectorName("Î¢ĞÅ¹ã¸æ")]
+    [InspectorName("å¾®ä¿¡å¹¿å‘Š")]
     WebChat,
 }
 
 
 /// <summary>
-/// ¹ã¸æÈë¿Ú
+/// å¹¿å‘Šå…¥å£
 /// </summary>
 public class AdManager : MonoBehaviour
 {
     public static AdManager Instance;
-    [Header("Æ½Ì¨")]
+    [Header("å¹³å°")]
     public AdPlatformType adPlatformType = AdPlatformType.TickTok;
-    [Header("Ğ¡ÓÎÏ·ID")]
+    [Header("å°æ¸¸æˆID")]
     public string AppId;
-    [Header("¼¤Àø¹ã¸æÎ»")]
+    [Header("æ¿€åŠ±å¹¿å‘Šä½")]
     public List<string> videoAdIdList = new();
-    [Header("²åÆÁ¹ã¸æÎ»")]
+    [Header("æ’å±å¹¿å‘Šä½")]
 
     public List<string> interAdIdList = new();
+    [Header("Bannerå¹¿å‘Šä½")]
+    public List<string> bannerAdIdList = new();
     private IAdPlatform platFormIns = null;
     private float lastAdClickTime;
 
@@ -47,20 +49,25 @@ public class AdManager : MonoBehaviour
 
     private void Start()
     {
-        if (this.AppId == "")
+        // é¢æ¿ç•™ç©ºæ—¶å›é€€åˆ° AdConstant.cs ä¸­çš„é…ç½®ï¼ˆä¸¤ä¸ªåœ°æ–¹æ”¹ä¸€å¤„å³å¯ï¼‰
+        this.ResolveConfig();
+
+        string platformName = this.adPlatformType == AdPlatformType.WebChat ? "å¾®ä¿¡" : "æŠ–éŸ³";
+
+        if (this.videoAdIdList.Count == 0)
         {
-            Debug.LogWarning("ÇëÌîĞ´APPID");
+            Debug.LogWarning($"[AdManager] æœªé…ç½®{platformName}æ¿€åŠ±è§†é¢‘å¹¿å‘Šä½ï¼Œæ¿€åŠ±è§†é¢‘å°†ä¸å¯ç”¨ã€‚è¯·åœ¨ AdManager é¢æ¿æˆ– AdConstant.cs ä¸­å¡«å†™ã€‚");
+        }
+        if (this.interAdIdList.Count == 0)
+        {
+            Debug.LogWarning($"[AdManager] æœªé…ç½®{platformName}æ’å±å¹¿å‘Šä½ï¼Œæ’å±å°†ä¸å¯ç”¨ï¼ˆå¾®ä¿¡æ’å±éœ€åœ¨æµé‡ä¸»åå°å•ç‹¬å¼€é€šï¼‰ã€‚");
+        }
+        if (this.bannerAdIdList.Count == 0)
+        {
+            Debug.LogWarning($"[AdManager] æœªé…ç½®{platformName}Bannerå¹¿å‘Šä½ï¼ŒBanner å°†ä¸å¯ç”¨ã€‚");
         }
 
-        if (this.videoAdIdList == null || this.videoAdIdList.Count == 0)
-        {
-            Debug.LogWarning("¼¤Àø¹ã¸æÎ»IDÁĞ±íÎª¿Õ, ½«²»»áµ¯³öÈÎºÎ¼¤Àø¹ã¸æ");
-        }
-
-        if (this.interAdIdList == null || this.interAdIdList.Count == 0)
-        {
-            Debug.LogWarning("²åÆÁ¹ã¸æÎ»IDÁĞ±íÎª¿Õ, ½«²»»áµ¯³öÈÎºÎ²åÆÁ¹ã¸æ");
-        }
+        Debug.Log($"[AdManager] å¹³å°={platformName} æ¿€åŠ±è§†é¢‘={this.videoAdIdList.Count}ä¸ª æ’å±={this.interAdIdList.Count}ä¸ª Banner={this.bannerAdIdList.Count}ä¸ª");
 
         switch (adPlatformType)
         {
@@ -72,12 +79,65 @@ public class AdManager : MonoBehaviour
             case AdPlatformType.TopOn:
 
                 break;
+            case AdPlatformType.WebChat:
+#if WEIXINMINIGAME || UNITY_WEBGL || UNITY_EDITOR
+                platFormIns = new WeChatPlatform(this.AppId, this.GetRandVideoAdId(), this.GetRandScreenAdId(), this.GetRandBannerAdId());
+#else
+                Debug.LogWarning("å½“å‰æ„å»ºæœªå¯ç”¨å¾®ä¿¡å°æ¸¸æˆå¹³å°ç¬¦å· WEIXINMINIGAME");
+#endif
+                break;
         }
         this.lastAdClickTime = Time.time;
     }
 
     /// <summary>
-    /// ²¥·Å²åÆÁ¹ã¸æ
+    /// è§£ææœ€ç»ˆç”Ÿæ•ˆçš„å¹¿å‘Šé…ç½®ï¼šInspector é¢æ¿å¡«äº†å°±ç”¨é¢æ¿å€¼ï¼Œç•™ç©ºåˆ™å›é€€åˆ° AdConstant.csã€‚
+    /// åŒæ—¶è¿‡æ»¤æ‰é¢æ¿é‡Œå ä½çš„ç©ºå­—ç¬¦ä¸²é¡¹ã€‚
+    /// </summary>
+    private void ResolveConfig()
+    {
+        if (string.IsNullOrEmpty(this.AppId))
+        {
+            this.AppId = AdConstant.GetAppId(this.adPlatformType);
+        }
+
+        this.videoAdIdList = MergeWithConstant(this.videoAdIdList, AdConstant.GetVideoAdIds(this.adPlatformType));
+        this.interAdIdList = MergeWithConstant(this.interAdIdList, AdConstant.GetInterAdIds(this.adPlatformType));
+        this.bannerAdIdList = MergeWithConstant(this.bannerAdIdList, AdConstant.GetBannerAdIds(this.adPlatformType));
+    }
+
+    /// <summary>é¢æ¿å€¼ä¼˜å…ˆï¼›é¢æ¿æ— æœ‰æ•ˆå€¼æ—¶æ‰ä½¿ç”¨å¸¸é‡é…ç½®</summary>
+    private static List<string> MergeWithConstant(List<string> inspectorList, List<string> constantList)
+    {
+        List<string> result = new List<string>();
+
+        if (inspectorList != null)
+        {
+            foreach (string id in inspectorList)
+            {
+                if (!string.IsNullOrWhiteSpace(id))
+                {
+                    result.Add(id.Trim());
+                }
+            }
+        }
+
+        if (result.Count == 0 && constantList != null)
+        {
+            foreach (string id in constantList)
+            {
+                if (!string.IsNullOrWhiteSpace(id))
+                {
+                    result.Add(id.Trim());
+                }
+            }
+        }
+
+        return result;
+    }
+
+    /// <summary>
+    /// æ’­æ”¾æ’å±å¹¿å‘Š
     /// </summary>
     public void ShowInterstitialAd()
     {
@@ -85,26 +145,56 @@ public class AdManager : MonoBehaviour
     }
 
     /// <summary>
-    /// »½Æğ²à±ßÀ¸
+    /// å”¤èµ·ä¾§è¾¹æ 
     /// </summary>
-    /// <param name="onSuccess">³É¹¦»Øµ÷</param>
-    /// <param name="onFail">Ê§°Ü»Øµ÷</param>
+    /// <param name="onSuccess">æˆåŠŸå›è°ƒ</param>
+    /// <param name="onFail">å¤±è´¥å›è°ƒ</param>
     public void NavigateToScene(Action onSuccess = null, Action<string> onFail = null)
     {
         this.platFormIns?.NavigateToScene(onSuccess, onFail);
     }
 
-    //·ÖÏíÓÎÏ·
+    //åˆ†äº«æ¸¸æˆ
     public void ShareGame(Action<bool> callBack = null)
     {
         this.platFormIns?.ShareGame(callBack);
     }
 
+    public void ShowBannerAd()
+    {
+        this.platFormIns?.ShowBannerAd(this.GetRandBannerAdId());
+    }
+
+    public void HideBannerAd()
+    {
+        this.platFormIns?.HideBannerAd();
+    }
+
+    public void CheckSession(bool callShow = false, Action callback = null)
+    {
+        this.platFormIns?.CheckSession(callShow, callback);
+    }
+
+    public void UploadScore(int score, string zoneId = "default")
+    {
+        this.platFormIns?.UploadScore(score, zoneId);
+    }
+
+    public void ShowRankList(string zoneId = "default", int rankType = 1)
+    {
+        this.platFormIns?.ShowRankList(zoneId, rankType);
+    }
+
+    public void VibrateShort()
+    {
+        this.platFormIns?.VibrateShort();
+    }
+
     /// <summary>
-    /// ¼¤ÀøÊÓÆµ¹ã¸æ
+    /// æ¿€åŠ±è§†é¢‘å¹¿å‘Š
     /// </summary>
-    /// <param name="onSuccess">³É¹¦»Øµ÷</param>
-    /// <param name="onFail">Ê§°Ü»Øµ÷</param>
+    /// <param name="onSuccess">æˆåŠŸå›è°ƒ</param>
+    /// <param name="onFail">å¤±è´¥å›è°ƒ</param>
     public void ShowRewardedVideoAd(Action onSuccess, Action<string> onFail)
     {
         if (!this.CheckTimeLimit())
@@ -113,30 +203,38 @@ public class AdManager : MonoBehaviour
     }
 
 
-    // »ñÈ¡Ëæ»ú¼¤Àø¹ã¸æID
+    // è·å–éšæœºæ¿€åŠ±å¹¿å‘ŠID
     private string GetRandVideoAdId()
     {
-        if (this.videoAdIdList.Count == 0)
+        if (this.videoAdIdList == null || this.videoAdIdList.Count == 0)
             return "";
         int index = UnityEngine.Random.Range(0, this.videoAdIdList.Count);
         return this.videoAdIdList[index];
     }
 
-    // »ñÈ¡Ëæ»úµÄ²åÆÁ¹ã¸æID
+    // è·å–éšæœºçš„æ’å±å¹¿å‘ŠID
     private string GetRandScreenAdId()
     {
-        if (this.interAdIdList.Count == 0)
+        if (this.interAdIdList == null || this.interAdIdList.Count == 0)
             return "";
         int index = UnityEngine.Random.Range(0, this.interAdIdList.Count);
         return this.interAdIdList[index];
     }
 
-    // ÏŞÖÆxÃëÄÚ¹ã¸æÖ»ÔÊĞíµã»÷Ò»´Î
+    private string GetRandBannerAdId()
+    {
+        if (this.bannerAdIdList == null || this.bannerAdIdList.Count == 0)
+            return "";
+        int index = UnityEngine.Random.Range(0, this.bannerAdIdList.Count);
+        return this.bannerAdIdList[index];
+    }
+
+    // é™åˆ¶xç§’å†…å¹¿å‘Šåªå…è®¸ç‚¹å‡»ä¸€æ¬¡
     private bool CheckTimeLimit()
     {
         if (Time.time - lastAdClickTime < 1f)
         {
-            Debug.LogWarning("ÇëÎğÆµ·±µã»÷¹ã¸æ£¬ÇëÉÔºóÔÙÊÔ¡£");
+            Debug.LogWarning("è¯·å‹¿é¢‘ç¹ç‚¹å‡»å¹¿å‘Šï¼Œè¯·ç¨åå†è¯•ã€‚");
             return false;
         }
         lastAdClickTime = Time.time;

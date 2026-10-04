@@ -1,3 +1,16 @@
 {
-	"name": "TTLitJson"
+    "name": "TTLitJson",
+    "rootNamespace": "",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "TickTok"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
 }

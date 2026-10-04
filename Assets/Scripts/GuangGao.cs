@@ -1,12 +1,14 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
-using TTSDK;
 using UnityEngine;
+#if TickTok
+using TTSDK;
 using TTSDK.UNBridgeLib.LitJson;
+#endif
 
 public class GuangGao : Singleton<GuangGao>
 {
+#if TickTok
     private static string XPId = "30u39wcguxb1ibakof";
     private static string BannerId = "f1cco0fbmg5a88hgf1";
     private static string rewardId = "1mwmluaskx66h8bb73";
@@ -15,13 +17,13 @@ public class GuangGao : Singleton<GuangGao>
     TTBannerAd m_bannerAdIns = null;
     TTRewardedVideoAd m_rewardAdIns = null;
     Action rewardAction;
-    private float gameStartTime; // ÓÎÏ·Æô¶¯Ê±¼ä
-    private float showXPTime;//²åÆÁ¹ã¸æÏÔÊ¾Ê±¼ä
-    private float showRewardTime;//¼¤Àø¹ã¸æÏÔÊ¾Ê±¼ä
+    private float gameStartTime; // æ¸¸æˆå¯åŠ¨æ—¶é—´
+    private float showXPTime;//æ’å±å¹¿å‘Šæ˜¾ç¤ºæ—¶é—´
+    private float showRewardTime;//æ¿€åŠ±å¹¿å‘Šæ˜¾ç¤ºæ—¶é—´
     protected override void Awake()
     {
         base.Awake();
-        gameStartTime = Time.time; // ¼ÇÂ¼ÓÎÏ·Æô¶¯Ê±¼ä
+        gameStartTime = Time.time; // è®°å½•æ¸¸æˆå¯åŠ¨æ—¶é—´
         TT.InitSDK();
         if (XPId != null)
             CreateXP();
@@ -32,9 +34,9 @@ public class GuangGao : Singleton<GuangGao>
 
     }
     /// <summary>
-    /// ¼ì²éÓÎÏ·Æô¶¯ÊÇ·ñÒÑ¾­³¬¹ı30Ãë
+    /// æ£€æŸ¥æ¸¸æˆå¯åŠ¨æ˜¯å¦å·²ç»è¶…è¿‡30ç§’
     /// </summary>
-    /// <returns>Èç¹ûÓÎÏ·Æô¶¯Ê±¼ä³¬¹ı30Ãë·µ»Øtrue£¬·ñÔò·µ»Øfalse</returns>
+    /// <returns>å¦‚æœæ¸¸æˆå¯åŠ¨æ—¶é—´è¶…è¿‡30ç§’è¿”å›trueï¼Œå¦åˆ™è¿”å›false</returns>
     public bool IsGameStartedOver30Seconds()
     {
         return Time.time - gameStartTime >= 30f;
@@ -53,9 +55,9 @@ public class GuangGao : Singleton<GuangGao>
     {
         var param = new CreateInterstitialAdParam { InterstitialAdId = XPId };
         m_InterAdIns = TT.CreateInterstitialAd(param);
-        m_InterAdIns.OnClose += () => Debug.Log("²åÆÁ¹ã¸æ¹Ø±Õ");
-        m_InterAdIns.OnLoad += () => Debug.Log("²åÆÁ¹ã¸æ¼ÓÔØ");
-        m_InterAdIns.OnError += (code, message) => Debug.Log($"´íÎó £º {code}  {message}");
+        m_InterAdIns.OnClose += () => Debug.Log("æ’å±å¹¿å‘Šå…³é—­");
+        m_InterAdIns.OnLoad += () => Debug.Log("æ’å±å¹¿å‘ŠåŠ è½½");
+        m_InterAdIns.OnError += (code, message) => Debug.Log($"é”™è¯¯ ï¼š {code}  {message}");
     }
     public IEnumerator WaitShowXP()
     {
@@ -76,17 +78,17 @@ public class GuangGao : Singleton<GuangGao>
                 }
                 else
                 {
-                    Debug.Log("Àë´ò¿ª²åÆÁ¹ã¸æÃ»µ½60s");
+                    Debug.Log("ç¦»æ‰“å¼€æ’å±å¹¿å‘Šæ²¡åˆ°60s");
                 }
             }
             else
             {
-                Debug.Log("Àë´ò¿ª¼¤Àø¹ã¸æÃ»µ½60s");
+                Debug.Log("ç¦»æ‰“å¼€æ¿€åŠ±å¹¿å‘Šæ²¡åˆ°60s");
             }
         }
         else
         {
-            Debug.Log("30sÃ»µ½");
+            Debug.Log("30sæ²¡åˆ°");
         }
     }
 
@@ -132,7 +134,7 @@ public class GuangGao : Singleton<GuangGao>
         showRewardTime = Time.time;
     }
     /// <summary>
-    /// ÉÏ´«·ÖÊı
+    /// ä¸Šä¼ åˆ†æ•°
     /// </summary>
     /// <param name="score"></param>
     /// <param name="zoneId"></param>
@@ -153,22 +155,22 @@ public class GuangGao : Singleton<GuangGao>
                 {
                     if (b)
                     {
-                        Debug.Log("ÉÏ´«Êı¾İ");
+                        Debug.Log("ä¸Šä¼ æ•°æ®");
                     }
                     else
                     {
-                        Debug.Log("ÉÏ´«Êı¾İ");
+                        Debug.Log("ä¸Šä¼ æ•°æ®");
                     }
                 });
             });
         }
         catch (Exception e)
         {
-            Debug.LogError($"ÉÏ´«·ÖÊıÊ±·¢Éú´íÎó£º{e.Message}");
+            Debug.LogError($"ä¸Šä¼ åˆ†æ•°æ—¶å‘ç”Ÿé”™è¯¯ï¼š{e.Message}");
         }
     }
     /// <summary>
-    /// µÇÂ¼
+    /// ç™»å½•
     /// </summary>
     public void CheckSession(Boolean callShow = false, Action callback = null)
     {
@@ -190,5 +192,97 @@ public class GuangGao : Singleton<GuangGao>
         (msg) => { Debug.Log($"TestLogin: {msg}"); }, true);
         });
     }
+#else
+    private float gameStartTime;
+    private float showXPTime;
+    private float showRewardTime;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        gameStartTime = Time.time;
+    }
+
+    public bool IsGameStartedOver30Seconds()
+    {
+        return Time.time - gameStartTime >= 30f;
+    }
+
+    public bool IsShowXPStartedOver60Seconds()
+    {
+        if (showXPTime == 0)
+            return true;
+        return Time.time - showXPTime >= 60f;
+    }
+
+    public bool IsShowRewardStartedOver60Seconds()
+    {
+        if (showRewardTime == 0)
+            return true;
+        return Time.time - showRewardTime >= 60f;
+    }
+
+    public void CreateXP() { }
+
+    public IEnumerator WaitShowXP()
+    {
+        yield return new WaitForSeconds(0.5f);
+        ShowXP();
+    }
+
+    public void ShowXP()
+    {
+        if (!IsGameStartedOver30Seconds())
+        {
+            Debug.Log("Interstitial skipped: game has not run for 30 seconds.");
+            return;
+        }
+
+        if (!IsShowRewardStartedOver60Seconds())
+        {
+            Debug.Log("Interstitial skipped: rewarded video was shown recently.");
+            return;
+        }
+
+        if (!IsShowXPStartedOver60Seconds())
+        {
+            Debug.Log("Interstitial skipped: interstitial was shown recently.");
+            return;
+        }
+
+        AdManager.Instance?.ShowInterstitialAd();
+        showXPTime = Time.time;
+    }
+
+    public void CreatBanner() { }
+
+    public void ShowBanner()
+    {
+        AdManager.Instance?.ShowBannerAd();
+    }
+
+    public void CloseBanner()
+    {
+        AdManager.Instance?.HideBannerAd();
+    }
+
+    public void CreateReward() { }
+
+    public void ShowReward(Action action)
+    {
+        showRewardTime = Time.time;
+        AdManager.Instance?.ShowRewardedVideoAd(action, error => Debug.LogWarning($"Rewarded video failed: {error}"));
+    }
+
+    public void UploadScore(int score, string zoneId = "default")
+    {
+        AdManager.Instance?.UploadScore(score, zoneId);
+    }
+
+    public void CheckSession(Boolean callShow = false, Action callback = null)
+    {
+        AdManager.Instance?.CheckSession(callShow, callback);
+    }
+#endif
 
 }

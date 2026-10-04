@@ -2,14 +2,33 @@ using System;
 
 public abstract class IAdPlatform
 {
-    /* 调起侧边栏 */
+    /* Navigate to platform scene or a platform-specific fallback. */
     public abstract void NavigateToScene(Action onSuccess, Action<string> onFail);
 
-    /* 激励视频广告 */
+    /* Rewarded video ad. */
     public abstract void ShowRewardedVideoAd(string adId, Action onSuccess, Action<string> onFail);
 
-    /* 插屏广告 */
+    /* Interstitial ad. */
     public abstract void ShowInterstitialAd(string adId);
-    /** 游戏分享 */
+
+    /* Game share. */
     public abstract void ShareGame(Action<bool> callBack);
+
+    public virtual void ShowBannerAd(string adId) { }
+
+    public virtual void HideBannerAd() { }
+
+    public virtual void CheckSession(bool callShow = false, Action callback = null)
+    {
+        if (callShow)
+        {
+            callback?.Invoke();
+        }
+    }
+
+    public virtual void UploadScore(int score, string zoneId = "default") { }
+
+    public virtual void ShowRankList(string zoneId = "default", int rankType = 1) { }
+
+    public virtual void VibrateShort() { }
 }

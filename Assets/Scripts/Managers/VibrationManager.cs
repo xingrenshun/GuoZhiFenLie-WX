@@ -28,8 +28,16 @@ public class VibrationManager : MonoBehaviour
     }
     public void Vibrate()
     {
-        if (isShock == 1)
-            HapticPatterns.PlayPreset(HapticPatterns.PresetType.LightImpact);
+        if (isShock != 1)
+        {
+            return;
+        }
+
+#if WEIXINMINIGAME || UNITY_WEBGL
+        AdManager.Instance?.VibrateShort();
+#else
+        HapticPatterns.PlayPreset(HapticPatterns.PresetType.LightImpact);
+#endif
     }
 
     public void Refresh()

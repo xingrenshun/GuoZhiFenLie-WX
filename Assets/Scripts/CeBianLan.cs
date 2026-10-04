@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
+#if TickTok
 using TTSDK;
 using TTSDK.UNBridgeLib.LitJson;
+#endif
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -9,13 +11,13 @@ using UnityEngine.UI;
 public class CeBianLan : MonoBehaviour
 {
     public bool IsDeleteData;
-    //前往按钮
+    //鍓嶅線鎸夐挳
     public Button btn_Go;
-    //侧边栏
+    //渚ц竟鏍?
     public GameObject ceBianLan;
-    //侧边栏支持状态
+    //渚ц竟鏍忔敮鎸佺姸鎬?
     private bool isSideBarSupported = false;
-#if UNITY_EDITOR
+#if UNITY_EDITOR && TickTok
 
     private void Awake()
     {
@@ -33,18 +35,19 @@ public class CeBianLan : MonoBehaviour
     }
     private void Start()
     {
-        //检查是否支持侧边栏功能
+        //妫€鏌ユ槸鍚︽敮鎸佷晶杈规爮鍔熻兘
         //CheckSideBarSupport();
         btn_Go.onClick.AddListener(NavigateToSideBar);
     }
 
     /// <summary>
-    /// 跳转到侧边栏
+    /// 璺宠浆鍒颁晶杈规爮
     /// </summary>
     public void NavigateToSideBar()
     {
         try
         {
+#if TickTok
             var data = new JsonData
             {
                 ["scene"] = "sidebar",
@@ -59,10 +62,23 @@ public class CeBianLan : MonoBehaviour
             {
                 Debug.Log($"navigate to scene error, errCode:{errCode}, errMsg:{errMsg}");
             });
+#else
+            AdManager.Instance?.NavigateToScene(() =>
+            {
+                Debug.Log("WeChat share fallback success.");
+                if (ceBianLan != null)
+                {
+                    ceBianLan.SetActive(false);
+                }
+            }, errMsg =>
+            {
+                Debug.LogWarning($"WeChat share fallback failed: {errMsg}");
+            });
+#endif
         }
         catch (System.Exception e)
         {
-            Debug.LogError("跳转到侧边栏异常: " + e.Message);
+            Debug.LogError("璺宠浆鍒颁晶杈规爮寮傚父: " + e.Message);
         }
     }
 

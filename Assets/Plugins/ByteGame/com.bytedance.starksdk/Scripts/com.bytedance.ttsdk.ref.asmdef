@@ -1,3 +1,16 @@
 {
-	"name": "com.bytedance.ttsdk.ref"
+    "name": "com.bytedance.ttsdk.ref",
+    "rootNamespace": "",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "TickTok"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
 }
