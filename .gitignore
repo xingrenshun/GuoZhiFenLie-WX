@@ -70,3 +70,7 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
 /WebGL
+
+# 单文件 128MB，超过 GitHub 单文件 100MB 限制，不纳入版本库
+# 文件仍保留在本地磁盘，可用 Assets/TextMesh Pro/Fonts/simhei.ttf 重新生成 SDF 图集
+/Assets/TextMesh Pro/Resources/Fonts & Materials/simhei SDF.asset
