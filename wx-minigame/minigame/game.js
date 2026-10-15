@@ -10,17 +10,17 @@ import checkVersion from './check-version';
 import { launchEventType, scaleMode } from './plugin-config';
 import { preloadWxCommonFont } from './unity-sdk/font/index';
 const managerConfig = {
-    DATA_FILE_MD5: 'c37d0dbbf64441eb',
-    CODE_FILE_MD5: 'ca1195dfaa4dd84b',
+    DATA_FILE_MD5: 'ace2f00cb1038158',
+    CODE_FILE_MD5: '3c1c90637eee50e6',
     GAME_NAME: 'webgl',
-    APPID: '',
-    DATA_FILE_SIZE: '33048329',
+    APPID: 'wx2d88a48adf8fb8b0',
+    DATA_FILE_SIZE: '27495070',
     OPT_DATA_FILE_SIZE: '$OPT_DATA_FILE_SIZE',
     DATA_CDN: '',
     // 资源包是否作为小游戏分包加载
-    loadDataPackageFromSubpackage: false,
+    loadDataPackageFromSubpackage: true,
     // 资源包放小游戏分包加载时，是否br压缩
-    compressDataPackage: false,
+    compressDataPackage: true,
     // 需要在网络空闲时预加载的资源，支持如下形式的路径
     preloadDataList: [
         // 'DATA_CDN/StreamingAssets/WebGL/textures_8d265a9dfd6cb7669cdb8b726f0afb1e',

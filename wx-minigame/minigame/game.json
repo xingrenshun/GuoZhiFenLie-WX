@@ -1,7 +1,6 @@
 
 {
   "deviceOrientation" : "portrait",
-  "openDataContext"   : "open-data",
   "iOSHighPerformance" : true,
   "iOSHighPerformance+" : false,
   "subpackages"         : [
@@ -17,6 +16,9 @@
   "parallelPreloadSubpackages" : [
     {
       "name" : "wasmcode"
+    },
+    {
+      "name" : "data-package"
     }
   ],
   "plugins"                    : {
@@ -26,15 +28,6 @@
       "contexts" : [
         {
           "type" : "isolatedContext"
-        }
-      ]
-    },
-    "Layout"      : {
-      "version" : "1.0.16",
-      "provider" : "wx7a727ff7d940bb3f",
-      "contexts" : [
-        {
-          "type" : "openDataContext"
         }
       ]
     }

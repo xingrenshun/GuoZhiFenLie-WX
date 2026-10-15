@@ -1,0 +1,170 @@
+67108992	simhei Atlas	8192	8192
+10100860	弹窗	1233	2048
+4002124	Main_bg	750	1334
+2685124	Level_bg	750	895
+2650512	侧边栏	814	814
+1842428	CBL_bg	592	778
+1529856	Level_bg_bg	646	592
+1333308	YM_bg	592	563
+1048716	LiberationSans SDF Atlas	1024	1024
+1048712	ui_upgrades_frame	512	512
+1048700	newBoard	1024	1024
+944140	Level_bg_shang	751	419
+648888	logo	654	248
+524412	boxuv_1	1024	1024
+489128	Level_CSD	750	163
+360120	icon	600	600
+349688	cloud_2x2_hardshadow	512	512
+349676	confetti	512	512
+349676	EmojiOne	512	512
+302528	Main_GQ_bg	378	200
+294016	box_4_off	287	256
+293368	shop_img_ADpackless	298	246
+286932	shop_img_ADpack	300	239
+274692	Main_Btn_play	390	176
+262276	ui_button_blue	256	256
+262276	ui_button_brown	256	256
+254992	shop_img_morecoin2	259	246
+213728	视频 (9)	267	200
+188920	scene_wayoutdown2S	171	276
+188920	scene_wayoutdown2	171	276
+188916	scene_wayoutUP2	171	276
+185928	Setting_Title	397	117
+185924	Failed_title	397	117
+185924	CBL_title	397	117
+185924	Life_title	397	117
+185924	Win_title	397	117
+185920	CC_title	397	117
+168136	shop_img_packboardDP	200	210
+158716	CBL_2	336	118
+155884	CBL_1	330	118
+148808	Setting_Btn_home	341	109
+148804	Failed_Retry	341	109
+148804	CC_continue	341	109
+148800	Win_next	341	109
+148800	CBL_go	341	109
+134084	Setting_UnMusic	182	184
+134084	Setting_Music	182	184
+132628	Setting_UnSound	182	182
+132628	Setting_Sound	182	182
+131896	shop_img_AD	181	182
+121240	personal_img_frame1	174	174
+113200	rank_img_cup	191	148
+106840	common_icon_change	171	156
+103816	tray_blue_star	161	161
+92564	Life_Btn_Watch	212	109
+92564	Life_Btn_Icon	212	109
+90140	personal_img_Profile1	150	150
+84692	common_icon_add	140	151
+79148	common_icon_back	166	119
+76296	Main_Btn_play_text	272	70
+66156	common_btn_blueS	126	131
+65660	ui_coin	128	128
+63016	rank_img_listMeBG	120	131
+60632	×	122	124
+58336	Main_Icon_bg	214	68
+52112	tray_outline	114	114
+48340	rank_img_rank1	92	131
+47920	Life_xing	116	103
+47920	Failed_xing	116	103
+46352	common_icon_close	106	109
+43472	Level_Suo	86	126
+43472	Level_Pai_bg	86	126
+40128	分享 (1)	200	200
+40124	Tip_NoAd	200	200
+32668	Win_Icon	113	72
+28988	Main_TL	88	82
+26956	YM_close	78	86
+26536	Level_milk_yellow	60	110
+26532	Level_milk_brown	60	110
+26096	Level_milk_purple	59	110
+26096	Level_milk_orange	59	110
+26092	Level_milk_green	59	110
+26092	Level_milk_pink	59	110
+26092	Level_milk_red	59	110
+26092	Level_milk_whit	59	110
+25732	tray_whit_board	160	160
+25212	Level_milk_blue	57	110
+23884	toast_bg	99	60
+18632	tray_yellow_circle	136	136
+18632	tray_brown_circle	136	136
+18632	tray_orange_circle	136	136
+18632	tray_purple_circle	136	136
+18632	tray_green_circle	136	136
+18628	tray_blue_circle	136	136
+18628	tray_red_circle	136	136
+18628	tray_pink_circle	136	136
+18628	tray_whit_circle	136	136
+17032	rank_img_listup	65	65
+16768	Main_Icon	64	65
+14536	shop_img_packboardUP	120	120
+14536	shop_img_packboardIP	120	120
+14536	common_img_popupIN	120	120
+12680	tray_purple_board	112	112
+12680	tray_yellow_board	112	112
+12680	tray_orange_board	112	112
+12676	tray_pink_board	112	112
+12676	tray_green_board	112	112
+12676	tray_blue_board	112	112
+12676	tray_red_board	112	112
+12676	tray_brown_board	112	112
+12668	Main_CBL	112	112
+12168	Life_Btn_xing	59	51
+10944	Main_seeting	104	104
+10940	Main_PHB	104	104
+10128	tray_shadow	100	100
+5604	Life_PaoPao	37	37
+5584	UISprite	32	32
+1732	scene_trayBGW	40	40
+1152	Background	32	32
+908	UIMask	28	28
+904	+	28	28
+156	UnitySplash-HolographicTrackingLoss	32	32
+148	UnityWatermarkPlugin-beta	66	17
+148	horizontal scrollbar thumb	12	12
+144	Splash Screen Unity Logo	2048	1024
+144	UnityWatermark-trial-big	512	94
+144	vertical scrollbar thumb	12	12
+140	LiberationSans SDF Atlas	0	0
+140	UnityWatermark-small	128	58
+140	UnityWatermark-trial	76	14
+140	UnityWatermark-beta	127	17
+140	UnityWatermark-edu	148	17
+140	UnityWatermark-dev	115	17
+140	UnityWatermark-proto	87	13
+140	horizontal scrollbar	18	15
+140	slider thumb active	8	12
+140	slidert humb hover	8	12
+140	vertical scrollbar	15	18
+136	EscToExit_back	74	71
+136	EscToExit_Text	267	20
+136	button active	12	12
+136	button on hover	12	12
+136	horizontalslider	8	7
+136	toggle active	14	14
+136	toggle on hover	14	14
+136	toggle on active	14	14
+136	verticalslider	7	8
+136	textfield hover	12	12
+132	WarningSign	64	64
+132	button hover	12	12
+132	button on	12	12
+132	slider thumb	8	12
+132	toggle hover	14	14
+132	toggle on	14	14
+132	window on	17	27
+132	textfield	12	12
+132	textfield on	12	12
+128	Font Texture	0	0
+128	Font Texture	0	0
+128	Font Texture	0	0
+128	Font Texture	0	0
+128	Font Texture	0	0
+128	Font Texture	0	0
+128	Font Texture	0	0
+128	Font Texture	0	0
+128	button	12	12
+128	toggle	14	14
+128	window	17	27
+124	Soft	128	128
+124	box	12	12
